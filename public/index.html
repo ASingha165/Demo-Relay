@@ -117,7 +117,10 @@ function update() {
   ].join('\n');
   get('status').textContent = '';
   if (new URLSearchParams(location.search).has('handoff')) return;
-  try { localStorage.setItem(key, JSON.stringify(state)); }
+  try {
+    localStorage.setItem(key, JSON.stringify(state));
+    get('saved').textContent = 'Saved in this browser';
+  }
   catch { get('saved').textContent = 'Browser storage unavailable'; }
 }
 get('sample').addEventListener('click', () => {
